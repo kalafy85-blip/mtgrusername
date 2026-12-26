@@ -15,7 +15,7 @@ window.USERSZONE_PRODUCTS = [
   {
     id: "demo-quad",
     name: "يوزر رباعي",
-    nameEn"deDemo Quad Username",
+    nameEn"Demo Quad Username",
     price: 40,
     image: "logo.jpg",
     available: true
