@@ -7,7 +7,7 @@ window.USERSZONE_PRODUCTS = [
   {
     id: "demo-triple",
     name: " يوزر خماسي ",
-    nameEn: "Demo Triple Username",
+    nameEn"Demo Triple Username",
     price: 20 ,
     image: "logo.jpg",
     available: true
