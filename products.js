@@ -7,7 +7,7 @@ window.USERSZONE_PRODUCTS = [
   {
     id: "demo-triple",
     name: " يوزر خماسي ",
-    nameEn"Demo Triple Username",
+    nameEn:"Demo Triple Username",
     price: 20 ,
     image: "logo.jpg",
     available: true
@@ -15,7 +15,7 @@ window.USERSZONE_PRODUCTS = [
   {
     id: "demo-quad",
     name: "يوزر رباعي",
-    nameEn"Demo Quad Username",
+    nameEn:"Demo Quad Username",
     price: 40,
     image: "logo.jpg",
     available: true
