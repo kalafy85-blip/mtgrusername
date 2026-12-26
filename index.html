@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d18">
+  <meta name="description" content="يوزر زون - متجر اليوزرات والحسابات الرقمية.">
+  <title>يوزر زون | UsersZone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#100d18;--panel:#191423;--panel2:#211a2e;--line:#30263f;--text:#f7f3fc;--muted:#a89db6;--purple:#9b4dff;--purple2:#7428d8;--green:#36c995;--danger:#ff6684;--radius:18px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#302044 0,transparent 48%),var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",sans-serif;min-height:100vh;padding-bottom:88px}
+    body[dir="ltr"]{font-family:Manrope,"IBM Plex Sans Arabic",sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0c;position:sticky;top:0;z-index:20;background:#100d18eF;backdrop-filter:blur(18px)}
+    .head-inner{display:flex;align-items:center;justify-content:space-between;width:min(1120px,calc(100% - 32px));margin:auto}
+    .brand img{width:54px;height:54px;object-fit:cover;border-radius:14px;border:1px solid #ffffff20}
+    .head-actions{display:flex;align-items:center;gap:10px}.icon-btn,.lang-btn{height:40px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:0 13px}
+    .lang-btn{font-weight:700;font-size:13px}.icon-btn{width:42px;padding:0;display:grid;place-items:center;font-size:18px}
+    main{padding:28px 0 42px}.welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:12px 0 28px}
+    .welcome h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px;font-weight:700;letter-spacing:-.5px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+    .pill{white-space:nowrap;border:1px solid #8d43e755;background:#8d43e718;color:#cba5ff;padding:9px 13px;border-radius:99px;font-size:12px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:26px 0 16px}.section-title h2{font-size:19px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+    .products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .product-card{background:linear-gradient(155deg,#211a2e,#17121f);border:1px solid var(--line);border-radius:var(--radius);padding:10px;min-width:0;position:relative;overflow:hidden;transition:.2s}
+    .product-card:hover{border-color:#8d43e788;transform:translateY(-2px)}
+    .product-image{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:13px;background:#2a2235;display:block}
+    .product-card h3{font-size:14px;margin:11px 2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 2px}
+    .price{font-size:14px;font-weight:700}.price small{font-size:10px;color:var(--muted);font-weight:500}
+    .add-btn{width:36px;height:36px;border:0;border-radius:50%;color:white;background:linear-gradient(135deg,var(--purple),var(--purple2));font-size:22px;box-shadow:0 5px 18px #842ce344}
+    .add-btn:disabled{background:#4a4254;box-shadow:none;cursor:not-allowed}
+    .stock{position:absolute;top:18px;right:18px;background:#17121feF;color:#ffb5c3;border:1px solid #ff668455;padding:6px 9px;border-radius:8px;font-size:11px;z-index:2}
+    [dir=ltr] .stock{right:auto;left:18px}
+    .empty{grid-column:1/-1;text-align:center;padding:54px 18px;background:var(--panel);border:1px dashed #59476c;border-radius:var(--radius)}
+    .empty .empty-icon{font-size:34px;margin-bottom:12px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{margin:0;color:var(--muted);font-size:13px}
+    .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px 0}
+    .trust{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;color:var(--muted);font-size:12px}
+    .trust b{display:block;color:var(--text);font-size:13px;margin-bottom:4px}
+    footer{border-top:1px solid var(--line);background:#0c0a12;padding:32px 0 18px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}.footer-about p{font-size:13px;color:var(--muted);line-height:1.9;max-width:330px}
+    footer h3{font-size:14px;margin:0 0 13px}footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}footer li,footer a{font-size:12px;color:var(--muted)}footer a:hover{color:#d2adff}
+    .social{display:inline-flex;align-items:center;gap:7px;color:#d5b4ff!important;margin-top:8px}
+    .payment-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.payment-badges span{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 10px;font-size:11px;color:#d4c9df}
+    .copyright{border-top:1px solid #ffffff10;margin-top:25px;padding-top:15px;text-align:center;color:#786e84;font-size:11px}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#171220f2;backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+    .nav-inner{width:min(540px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav-item{border:0;background:transparent;color:#92879e;border-radius:12px;padding:7px 3px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav-item .nav-icon{font-size:19px}.nav-item.active{background:#8d43e71c;color:#c69aff}
+    .overlay{position:fixed;inset:0;background:#0009;z-index:39;opacity:0;visibility:hidden;transition:.25s}.overlay.show{opacity:1;visibility:visible}
+    .sheet{position:fixed;z-index:40;left:0;right:0;bottom:0;background:#191423;border:1px solid var(--line);border-radius:22px 22px 0 0;max-height:85vh;overflow:auto;padding:18px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:.3s;width:min(650px,100%);margin:auto}
+    .sheet.open{transform:translateY(0)}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheet-head h2{font-size:18px;margin:0}.close-btn{border:0;background:var(--panel2);color:var(--text);width:34px;height:34px;border-radius:10px;font-size:18px}
+    .cart-line{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.cart-line img{width:58px;height:58px;object-fit:cover;border-radius:11px;background:#2a2235}.cart-info{flex:1;min-width:0}.cart-info b{font-size:13px;display:block}.cart-info small{color:var(--muted);font-size:12px}
+    .qty{display:flex;align-items:center;gap:8px}.qty button{width:27px;height:27px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text)}
+    .remove{border:0;background:transparent;color:var(--danger);font-size:17px;margin-inline-start:4px}
+    .total-row{display:flex;justify-content:space-between;font-weight:700;margin:18px 0}
+    .field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select{width:100%;background:#100d18;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);outline:none}
+    .primary-btn{width:100%;border:0;border-radius:12px;background:linear-gradient(120deg,var(--purple),var(--purple2));color:white;padding:13px;font-weight:700}
+    .secondary-btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px}
+    .muted-note{color:var(--muted);font-size:11px;line-height:1.8}
+    .page-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.page-panel.active{display:block}
+    .page-panel h2{margin:0 0 12px;font-size:20px}.page-panel p{color:var(--muted);font-size:13px;line-height:1.9}
+    .link-btn{display:inline-block;margin:5px 5px 0 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;color:#d7b9ff;font-size:12px}
+    @media(min-width:700px){.products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product-card{padding:12px}.product-card h3{font-size:15px}.product-image{aspect-ratio:1/1}.welcome{margin-top:22px}}
+    @media(max-width:560px){.footer-grid{grid-template-columns:1fr 1fr}.footer-about{grid-column:1/-1}.welcome{align-items:flex-start;flex-direction:column}.pill{font-size:11px}.trust-row{gap:7px}.trust{padding:12px 5px;font-size:10px}.trust b{font-size:11px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <a class="brand" href="#" aria-label="UsersZone"><img src="assets/logo.jpg" alt="UsersZone logo"></a>
+    <div class="head-actions">
+      <button class="lang-btn" id="langToggle" type="button">English</button>
+      <button class="icon-btn" id="headerCart" type="button" aria-label="Cart">🛒</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="homePage">
+    <div class="welcome">
+      <div><h1 data-i18n="welcome">اختَر يوزرك القادم</h1><p data-i18n="subtitle">يوزرات وحسابات تيك توك — بخطوات سهلة وتسليم عبر واتساب.</p></div>
+      <span class="pill" data-i18n="delivery">✦ تسليم بعد تأكيد الدفع</span>
+    </div>
+    <div class="section-title"><h2 data-i18n="featured">تسوّق اليوزرات</h2><span id="productCount"></span></div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="trust-row">
+      <div class="trust"><b data-i18n="instant">تواصل مباشر</b><span data-i18n="instantSub">عبر واتساب</span></div>
+      <div class="trust"><b data-i18n="safePay">طرق دفع</b><span data-i18n="safePaySub">تحويل بنكي وSTC Pay</span></div>
+      <div class="trust"><b data-i18n="support">خدمة العملاء</b><span data-i18n="supportSub">نساعدك في الطلب</span></div>
+    </div>
+  </section>
+
+  <section id="shopPage" class="page-panel">
+    <h2 data-i18n="allProducts">كل المنتجات</h2><p data-i18n="shopDesc">تظهر المنتجات المتاحة هنا عند إضافتها إلى ملف المنتجات.</p>
+    <div class="products-grid" id="shopGrid"></div>
+  </section>
+  <section id="accountPage" class="page-panel">
+    <h2 data-i18n="account">حسابي</h2><p data-i18n="accountDesc">يمكنك الوصول إلى طلباتك والمفضلة من هذا القسم.</p>
+    <a class="link-btn" href="#orders" id="ordersLink" data-i18n="orders">طلباتي</a>
+    <a class="link-btn" href="#favorites" id="favoritesLink" data-i18n="favorites">المفضلة</a>
+    <div id="accountContent"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h3 data-i18n="aboutTitle">يوزر زون</h3>
+        <p data-i18n="footerDesc">وجهتك لشراء اليوزرات والحسابات الرقمية. تواصل معنا لإتمام طلبك بسهولة.</p>
+        <a class="social" href="https://www.tiktok.com/@userzone70" target="_blank" rel="noopener">♪ @userzone70</a>
+        <div class="payment-badges"><span data-i18n="bank">تحويل بنكي</span><span>STC Pay</span></div>
+      </div>
+      <div><h3 data-i18n="quickLinks">روابط سريعة</h3><ul>
+        <li><a href="#shop" data-page="shop" data-i18n="best">أفضل المنتجات</a></li>
+        <li><a href="#shop" data-page="shop" data-i18n="allProducts">كل المنتجات</a></li>
+        <li><a href="#account" data-page="account" data-i18n="account">حسابي</a></li>
+        <li><a href="#orders" data-i18n="orders">طلباتي</a></li>
+        <li><a href="#favorites" data-i18n="favorites">المفضلة</a></li>
+      </ul></div>
+      <div><h3 data-i18n="contact">نحن هنا</h3><ul>
+        <li><a href="mailto:kalafy85@gmail.com">kalafy85@gmail.com</a></li>
+        <li><a href="https://wa.me/966536670021" target="_blank" rel="noopener">+966536670021</a></li>
+        <li><a href="https://www.tiktok.com/@userzone70" target="_blank" rel="noopener">@userzone70</a></li>
+        <li><a href="#about" data-i18n="aboutUs">من نحن</a></li>
+      </ul></div>
+    </div>
+    <div class="copyright" data-i18n="copyright">© 2026 يوزر زون. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <button class="nav-item active" data-page="home" type="button"><span class="nav-icon">⌂</span><span data-i18n="home">الرئيسية</span></button>
+    <button class="nav-item" data-page="shop" type="button"><span class="nav-icon">▦</span><span data-i18n="shop">تسوّق</span></button>
+    <button class="nav-item" id="navCart" type="button"><span class="nav-icon">🛒</span><span data-i18n="cart">السلة</span></button>
+    <button class="nav-item" data-page="account" type="button"><span class="nav-icon">♙</span><span data-i18n="account">حسابي</span></button>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+<aside class="sheet" id="cartSheet" aria-label="Shopping cart">
+  <div class="sheet-head"><h2 data-i18n="cartTitle">سلة التسوق</h2><button class="close-btn" id="closeCart" type="button">×</button></div>
+  <div id="cartItems"></div>
+  <div class="total-row"><span data-i18n="total">المجموع</span><span id="cartTotal">0 ر.س</span></div>
+  <div class="field"><label for="paymentMethod" data-i18n="paymentMethod">طريقة الدفع</label>
+    <select id="paymentMethod"><option value="تحويل بنكي" data-i18n="bank">تحويل بنكي</option><option value="STC Pay">STC Pay</option></select>
+  </div>
+  <div class="field"><label for="customerName" data-i18n="yourName">اسمك (اختياري)</label><input id="customerName" type="text" autocomplete="name" placeholder="—"></div>
+  <p class="muted-note" data-i18n="paymentNote">سيتم فتح واتساب برسالة طلب جاهزة. تفاصيل التحويل وتأكيد الدفع تتم عبر واتساب.</p>
+  <button class="primary-btn" id="checkout" type="button" data-i18n="checkout">إتمام الطلب عبر واتساب</button>
+</aside>
+
+<script src="assets/products.js"></script>
+<script>
+(() => {
+  const PHONE = "966536670021";
+  const products = Array.isArray(window.USERSZONE_PRODUCTS) ? window.USERSZONE_PRODUCTS : [];
+  const state = {
+    lang: localStorage.getItem("uz_lang") || "ar",
+    cart: JSON.parse(localStorage.getItem("uz_cart") || "[]"),
+    favorites: JSON.parse(localStorage.getItem("uz_favorites") || "[]"),
+    orders: JSON.parse(localStorage.getItem("uz_orders") || "[]")
+  };
+  const translations = {
+    ar:{welcome:"اختَر يوزرك القادم",subtitle:"يوزرات وحسابات تيك توك — بخطوات سهلة وتسليم عبر واتساب.",delivery:"✦ التسليم بعد تأكيد الدفع",featured:"تسوّق اليوزرات",instant:"تواصل مباشر",instantSub:"عبر واتساب",safePay:"طرق دفع",safePaySub:"تحويل بنكي وSTC Pay",support:"خدمة العملاء",supportSub:"نساعدك في الطلب",allProducts:"كل المنتجات",shopDesc:"تظهر المنتجات المتاحة هنا عند إضافتها إلى ملف المنتجات.",account:"حسابي",accountDesc:"يمكنك الوصول إلى طلباتك والمفضلة من هذا القسم.",orders:"طلباتي",favorites:"المفضلة",aboutTitle:"يوزر زون",footerDesc:"وجهتك لشراء اليوزرات والحسابات الرقمية. تواصل معنا لإتمام طلبك بسهولة.",bank:"تحويل بنكي",quickLinks:"روابط سريعة",best:"أفضل المنتجات",contact:"نحن هنا",aboutUs:"من نحن",copyright:"© 2026 يوزر زون. جميع الحقوق محفوظة.",home:"الرئيسية",shop:"تسوّق",cart:"السلة",cartTitle:"سلة التسوق",total:"المجموع",paymentMethod:"طريقة الدفع",yourName:"اسمك (اختياري)",paymentNote:"سيتم فتح واتساب برسالة طلب جاهزة. تفاصيل التحويل وتأكيد الدفع تتم عبر واتساب.",checkout:"إتمام الطلب عبر واتساب",emptyTitle:"لا توجد منتجات حاليًا",emptyText:"سيتم عرض المنتجات هنا عند إضافتها إلى المتجر.",outOfStock:"نفد المخزون",add:"إضافة للسلة",added:"تمت الإضافة للسلة",emptyCart:"سلتك فارغة حاليًا.",remove:"حذف",qty:"الكمية",noOrders:"لا توجد طلبات محفوظة على هذا الجهاز حتى الآن.",noFavorites:"لم تضف منتجات للمفضلة بعد.",orderMsg:"مرحبًا، أود طلب المنتجات التالية:",customer:"الاسم",pay:"طريقة الدفع",grandTotal:"الإجمالي",currency:"ر.س",checkoutEmpty:"أضف منتجًا إلى السلة أولًا.",product:"منتج",items:"منتجات"},
+    en:{welcome:"Choose your next username",subtitle:"TikTok usernames and accounts — simple ordering through WhatsApp.",delivery:"✦ Delivery after payment confirmation",featured:"Shop usernames",instant:"Direct contact",instantSub:"Through WhatsApp",safePay:"Payment methods",safePaySub:"Bank transfer & STC Pay",support:"Customer support",supportSub:"We can help with your order",allProducts:"All products",shopDesc:"Available products will appear here once added to the products file.",account:"Account",accountDesc:"Access your orders and favorites from here.",orders:"My orders",favorites:"Favorites",aboutTitle:"UsersZone",footerDesc:"Your destination for digital usernames and accounts. Contact us to complete your order easily.",bank:"Bank transfer",quickLinks:"Quick links",best:"Best products",contact:"Contact us",aboutUs:"About us",copyright:"© 2026 UsersZone. All rights reserved.",home:"Home",shop:"Shop",cart:"Cart",cartTitle:"Shopping cart",total:"Total",paymentMethod:"Payment method",yourName:"Your name (optional)",paymentNote:"WhatsApp will open with your order details. Transfer details and payment confirmation are handled through WhatsApp.",checkout:"Checkout via WhatsApp",emptyTitle:"No products yet",emptyText:"Products will appear here once added to the store.",outOfStock:"Out of stock",add:"Add to cart",added:"Added to cart",emptyCart:"Your cart is currently empty.",remove:"Remove",qty:"Qty",noOrders:"No orders have been saved on this device yet.",noFavorites:"You have no favorite products yet.",orderMsg:"Hello, I would like to order:",customer:"Name",pay:"Payment method",grandTotal:"Total",currency:"SAR",checkoutEmpty:"Add a product to your cart first.",product:"product",items:"items"}
+  };
+  const $ = id => document.getElementById(id);
+  const t = key => translations[state.lang][key] || key;
+  const money = n => `${Number(n).toLocaleString(state.lang === "ar" ? "ar-SA" : "en-US")} ${t("currency")}`;
+  const save = () => {
+    localStorage.setItem("uz_cart", JSON.stringify(state.cart));
+    localStorage.setItem("uz_favorites", JSON.stringify(state.favorites));
+    localStorage.setItem("uz_orders", JSON.stringify(state.orders));
+  };
+  function productName(p){return state.lang === "en" && p.nameEn ? p.nameEn : p.name;}
+  function productById(id){return products.find(p => String(p.id) === String(id));}
+  function productCard(p){
+    const available = p.available !== false;
+    const inCart = state.cart.some(x => String(x.id) === String(p.id));
+    const img = p.image || "";
+    return `<article class="product-card">
+      ${!available ? `<span class="stock">${t("outOfStock")}</span>` : ""}
+      <img class="product-image" src="${escapeHtml(img)}" alt="${escapeHtml(productName(p))}" loading="lazy" onerror="this.style.opacity='.15'">
+      <h3>${escapeHtml(productName(p))}</h3>
+      <div class="product-bottom"><span class="price">${money(p.price)}</span>
+      <button class="add-btn" type="button" data-add="${escapeHtml(p.id)}" aria-label="${t("add")}" ${!available ? "disabled" : ""}>${inCart ? "✓" : "+"}</button></div>
+    </article>`;
+  }
+  function escapeHtml(value){return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function renderProducts(){
+    const available = products.filter(p => p && p.id !== undefined && p.name && Number.isFinite(Number(p.price)));
+    const html = available.length ? available.map(productCard).join("") : `<div class="empty"><div class="empty-icon">✦</div><h3>${t("emptyTitle")}</h3><p>${t("emptyText")}</p></div>`;
+    $("productsGrid").innerHTML = html;
+    $("shopGrid").innerHTML = html;
+    $("productCount").textContent = `${available.length} ${t("items")}`;
+    document.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => addToCart(btn.dataset.add)));
+  }
+  function addToCart(id){
+    const p = productById(id); if(!p || p.available === false) return;
+    const item = state.cart.find(x => String(x.id) === String(id));
+    if(item) item.qty++; else state.cart.push({id:p.id,qty:1});
+    save(); renderCart(); renderProducts();
+  }
+  function renderCart(){
+    const lines = state.cart.map(item => {
+      const p = productById(item.id); if(!p) return "";
+      return `<div class="cart-line"><img src="${escapeHtml(p.image || "")}" alt="">
+        <div class="cart-info"><b>${escapeHtml(productName(p))}</b><small>${money(p.price)} × ${item.qty}</small></div>
+        <div class="qty"><button data-dec="${escapeHtml(p.id)}">−</button><span>${item.qty}</span><button data-inc="${escapeHtml(p.id)}">+</button></div>
+        <button class="remove" data-remove="${escapeHtml(p.id)}" aria-label="${t("remove")}">×</button></div>`;
+    }).join("");
+    $("cartItems").innerHTML = lines || `<p class="muted-note">${t("emptyCart")}</p>`;
+    const total = state.cart.reduce((sum,item) => {const p=productById(item.id);return sum+(p?Number(p.price)*item.qty:0)},0);
+    $("cartTotal").textContent = money(total);
+    $("cartItems").querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>changeQty(b.dataset.inc,1));
+    $("cartItems").querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>changeQty(b.dataset.dec,-1));
+    $("cartItems").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{state.cart=state.cart.filter(x=>String(x.id)!==String(b.dataset.remove));save();renderCart();renderProducts()});
+  }
+  function changeQty(id,delta){const item=state.cart.find(x=>String(x.id)===String(id));if(!item)return;item.qty+=delta;if(item.qty<=0)state.cart=state.cart.filter(x=>x!==item);save();renderCart();renderProducts();}
+  function openCart(){$("overlay").classList.add("show");$("cartSheet").classList.add("open");renderCart();}
+  function closeCart(){$("overlay").classList.remove("show");$("cartSheet").classList.remove("open");}
+  function setPage(page){
+    $("homePage").style.display=page==="home"?"block":"none";
+    $("shopPage").classList.toggle("active",page==="shop");
+    $("accountPage").classList.toggle("active",page==="account");
+    document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+    if(page==="account")renderAccount();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function renderAccount(){
+    const orders=state.orders.map(o=>`<p>${escapeHtml(o.date)} — ${money(o.total)}</p>`).join("");
+    const favs=state.favorites.map(id=>productById(id)).filter(Boolean).map(p=>`<p>${escapeHtml(productName(p))} — ${money(p.price)}</p>`).join("");
+    $("accountContent").innerHTML=`<h3>${t("orders")}</h3>${orders||`<p>${t("noOrders")}</p>`}<h3>${t("favorites")}</h3>${favs||`<p>${t("noFavorites")}</p>`}`;
+  }
+  function checkout(){
+    if(!state.cart.length){alert(t("checkoutEmpty"));return;}
+    const lines=state.cart.map(item=>{const p=productById(item.id);return p?`• ${productName(p)} — ${money(p.price)} × ${item.qty}`:"";}).filter(Boolean);
+    const total=state.cart.reduce((s,item)=>{const p=productById(item.id);return s+(p?Number(p.price)*item.qty:0)},0);
+    const name=$("customerName").value.trim(), method=$("paymentMethod").value;
+    const msg=[t("orderMsg"),...lines,"",`${t("grandTotal")}: ${money(total)}`,`${t("pay")}: ${method}`,name?`${t("customer")}: ${name}`:""].filter(Boolean).join("\n");
+    state.orders.unshift({date:new Date().toLocaleString(),total,items:state.cart});
+    save();
+    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+  }
+  function applyLanguage(){
+    const en=state.lang==="en";document.documentElement.lang=state.lang;document.documentElement.dir=en?"ltr":"rtl";document.body.dir=en?"ltr":"rtl";
+    document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[state.lang][key])el.textContent=t(key)});
+    $("langToggle").textContent=en?"العربية":"English";
+    $("customerName").placeholder=en?"Optional":"اختياري";
+    renderProducts();renderCart();renderAccount();
+  }
+  $("langToggle").onclick=()=>{state.lang=state.lang==="ar"?"en":"ar";localStorage.setItem("uz_lang",state.lang);applyLanguage()};
+  $("headerCart").onclick=openCart;$("navCart").onclick=openCart;$("closeCart").onclick=closeCart;$("overlay").onclick=closeCart;$("checkout").onclick=checkout;
+  document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+  document.querySelectorAll("a[data-page]").forEach(a=>a.onclick=()=>setPage(a.dataset.page));
+  $("ordersLink").onclick=()=>renderAccount();$("favoritesLink").onclick=()=>renderAccount();
+  applyLanguage();
+})();
+</script>
+</body>
+</html>
