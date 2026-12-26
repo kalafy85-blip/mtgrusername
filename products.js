@@ -6,26 +6,26 @@
 window.USERSZONE_PRODUCTS = [
   {
     id: "demo-triple",
-    name: "يوزر ثلاثي تجريبي",
+    name: " يوزر خماسي ",
     nameEn: "Demo Triple Username",
-    price: 40,
-    image: "assets/logo.jpg",
+    price: 20 ,
+    image: "logo.jpg",
     available: true
   },
   {
     id: "demo-quad",
-    name: "يوزر رباعي تجريبي",
-    nameEn: "Demo Quad Username",
-    price: 20,
-    image: "assets/logo.jpg",
+    name: "يوزر رباعي",
+    nameEn"deDemo Quad Username",
+    price: 40,
+    image: "logo.jpg",
     available: true
   },
   {
     id: "demo-penta",
-    name: "يوزر خماسي تجريبي",
+    name: "  ",
     nameEn: "Demo Quintuple Username",
     price: 10,
-    image: "assets/logo.jpg",
+    image: "logo.jpg",
     available: false
   }
 ];
