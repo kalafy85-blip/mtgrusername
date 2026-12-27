@@ -257,7 +257,7 @@
     $("customerName").placeholder=en?"Optional":"اختياري";
     renderProducts();renderCart();renderAccount();
   }
-  $("langToggle").onclick=()=>{state.lang=state.lang==="ar"?"en":"ar";localStorage.setItem("uz_lang",state.lang);applyLanguage()};
+  document.querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();setPage(el.dataset.page);}));$("langToggle").onclick=()=>{state.lang=state.lang==="ar"?"en":"ar";localStorage.setItem("uz_lang",state.lang);applyLanguage()};
   $("headerCart").onclick=openCart;$("navCart").onclick=openCart;$("closeCart").onclick=closeCart;$("closeDetail").onclick=closeDetail;$("overlay").onclick=()=>{closeCart();closeDetail();};$("checkout").onclick=checkout;
   document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.onclick=()=>setPage(b.dataset.page));
   document.querySelectorAll("a[data-page]").forEach(a=>a.onclick=()=>setPage(a.dataset.page));
