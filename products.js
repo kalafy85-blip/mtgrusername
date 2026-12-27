@@ -28,5 +28,15 @@ window.USERSZONE_PRODUCTS = [
     available: true,
     desc: "يوزر شبه رباعي قصير وأنيق، خيار ممتاز لمن يريد اسماً مميزاً بسعر مناسب. متاح الآن، والتسليم فوري عبر واتساب بعد تأكيد الطلب.",
     descEn: "A short, stylish semi-quad username and a great choice for a distinctive name at a good price. Available now with instant delivery via WhatsApp after order confirmation."
+  },
+  {
+    id: "_yqqe",
+    name: "@_yqqe",
+    nameEn: "@_yqqe",
+    price: 9,
+    image: "yqqe.jpg",
+    available: true,
+    desc: "يوزر شبه رباعي مميز وسهل الحفظ، مناسب لحساب تيك توك شخصي أو تجاري. متاح الآن، والتسليم فوري عبر واتساب بعد تأكيد الطلب.",
+    descEn: "A distinctive semi-quad username that is easy to remember, suitable for a personal or business TikTok account. Available now with instant delivery via WhatsApp after order confirmation."
   }
 ];
