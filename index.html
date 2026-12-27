@@ -65,7 +65,7 @@
 
     @media(min-width:700px){.products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product-card{padding:12px}.product-card h3{font-size:15px}.product-image{aspect-ratio:1/1}.welcome{margin-top:22px}}
     @media(max-width:560px){.footer-grid{grid-template-columns:1fr 1fr}.footer-about{grid-column:1/-1}.welcome{align-items:flex-start;flex-direction:column}.pill{font-size:11px}.trust-row{gap:7px}.trust{padding:12px 5px;font-size:10px}.trust b{font-size:11px}}
-  </style>
+  .product-card{cursor:pointer}.detail-img{width:100%;max-height:52vh;object-fit:contain;border-radius:16px;background:#2a2235}.detail-name{direction:ltr;unicode-bidi:isolate;font-size:24px;margin:14px 0 6px}.detail-desc{color:var(--muted);line-height:1.9}.auth-grid{display:grid;gap:18px}@media(min-width:700px){.auth-grid{grid-template-columns:1fr 1fr}}.auth-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}.auth-msg{color:#ffb5c3;min-height:20px;font-size:13px}</style>
 </head>
 <body>
 <header>
@@ -102,7 +102,7 @@
     <h2 data-i18n="account">حسابي</h2><p data-i18n="accountDesc">يمكنك الوصول إلى طلباتك والمفضلة من هذا القسم.</p>
     <a class="link-btn" href="#orders" id="ordersLink" data-i18n="orders">طلباتي</a>
     <a class="link-btn" href="#favorites" id="favoritesLink" data-i18n="favorites">المفضلة</a>
-    <div id="accountContent"></div>
+    <div id="authBox"></div><div id="accountContent"></div>
   </section>
 </main>
 
@@ -155,7 +155,7 @@
   <button class="primary-btn" id="checkout" type="button" data-i18n="checkout">إتمام الطلب عبر واتساب</button>
 </aside>
 
-<script src="products.js?v=14"></script>
+<aside class="sheet" id="detailSheet" aria-label="Product details"><div class="sheet-head"><h2>تفاصيل المنتج</h2><button class="close-btn" id="closeDetail" type="button">×</button></div><div id="detailContent"></div></aside><script src="products.js?v=15"></script>
 
 <script>
 (() => {
@@ -185,7 +185,7 @@
     const available = p.available !== false;
     const inCart = state.cart.some(x => String(x.id) === String(p.id));
     const img = p.image || "";
-    return `<article class="product-card">
+    return `<article class="product-card" data-product="${escapeHtml(p.id)}">
       ${!available ? `<span class="stock">${t("outOfStock")}</span>` : ""}
       <img class="product-image" src="${escapeHtml(img)}" alt="${escapeHtml(productName(p))}" loading="lazy" onerror="this.style.opacity='.15'">
       <h3 dir="ltr" style="direction:ltr;unicode-bidi:isolate">${escapeHtml(productName(p))}</h3>
@@ -200,9 +200,9 @@
     $("productsGrid").innerHTML = html;
     $("shopGrid").innerHTML = html;
     $("productCount").textContent = `${available.length} ${t("items")}`;
-    document.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => addToCart(btn.dataset.add)));
+    document.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", e => {e.stopPropagation();addToCart(btn.dataset.add);}));document.querySelectorAll("[data-product]").forEach(card => card.addEventListener("click", e => {if(!e.target.closest("[data-add]"))openDetail(card.dataset.product);}));
   }
-  function addToCart(id){
+  function openDetail(id){const p=productById(id);if(!p)return;const en=state.lang==="en";const inCart=state.cart.some(x=>String(x.id)===String(p.id));$("detailContent").innerHTML=`<img class="detail-img" src="${escapeHtml(p.image||"")}" alt="${escapeHtml(productName(p))}"><h3 class="detail-name" dir="ltr">${escapeHtml(productName(p))}</h3><div class="price">${money(p.price)}</div><p>${p.available===false?(en?"Out of stock":"نفد المخزون"):(en?"Available":"متوفر")}</p><p class="detail-desc">${escapeHtml(en&&p.descEn?p.descEn:(p.desc||""))}</p><button class="primary-btn" id="detailAdd" type="button" ${p.available===false?"disabled":""}>${inCart?"✓":(en?"Add to cart":"إضافة للسلة")}</button>`;$("overlay").classList.add("show");$("detailSheet").classList.add("open");const b=$("detailAdd");if(b)b.onclick=()=>{addToCart(p.id);openDetail(p.id);};}function closeDetail(){$("detailSheet").classList.remove("open");if(!$("cartSheet").classList.contains("open"))$("overlay").classList.remove("show");}function addToCart(id){
     const p = productById(id); if(!p || p.available === false) return;
     const item = state.cart.find(x => String(x.id) === String(id));
     if(!item) state.cart.push({id:p.id,qty:1});
@@ -235,13 +235,13 @@
     if(page==="account")renderAccount();
     window.scrollTo({top:0,behavior:"smooth"});
   }
-  function renderAccount(){
+  function getUsers(){try{return JSON.parse(localStorage.getItem("uz_users")||"[]")}catch(e){return[]}}function currentUser(){const c=localStorage.getItem("uz_session");return getUsers().find(u=>u.contact===c)||null}function validContact(c){c=c.trim().replace(/\s+/g,"");return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)||/^(?:\+966|966|0)?5\d{8}$/.test(c)}function renderAuth(){const en=state.lang==="en";const u=currentUser();const box=$("authBox");if(!box)return;if(u){box.innerHTML=`<div class="auth-box"><h3>${en?"Welcome":"مرحباً"}، ${escapeHtml(u.name)}</h3><p dir="ltr">${escapeHtml(u.contact)}</p><button class="secondary-btn" id="logoutBtn" type="button">${en?"Log out":"تسجيل الخروج"}</button></div>`;$("logoutBtn").onclick=()=>{localStorage.removeItem("uz_session");renderAccount();};return;}box.innerHTML=`<div class="auth-grid"><form class="auth-box" id="registerForm"><h3>${en?"Create account":"إنشاء حساب"}</h3><div class="field"><label>${en?"Name":"الاسم"}</label><input id="regName" required></div><div class="field"><label>${en?"Email or Saudi phone":"البريد أو الجوال السعودي"}</label><input id="regContact" required></div><div class="field"><label>${en?"Password":"كلمة المرور"}</label><input id="regPassword" type="password" required minlength="4"></div><p class="auth-msg" id="regMsg"></p><button class="primary-btn" type="submit">${en?"Register":"تسجيل"}</button></form><form class="auth-box" id="loginForm"><h3>${en?"Log in":"تسجيل الدخول"}</h3><div class="field"><label>${en?"Email or Saudi phone":"البريد أو الجوال السعودي"}</label><input id="loginContact" required></div><div class="field"><label>${en?"Password":"كلمة المرور"}</label><input id="loginPassword" type="password" required></div><p class="auth-msg" id="loginMsg"></p><button class="primary-btn" type="submit">${en?"Log in":"دخول"}</button></form></div><p class="muted-note">${en?"Account is stored only on this device.":"يُحفظ الحساب على هذا الجهاز فقط."}</p>`;$("registerForm").onsubmit=e=>{e.preventDefault();const name=$("regName").value.trim(),contact=$("regContact").value.trim(),password=$("regPassword").value;if(!name||!validContact(contact)||password.length<4){$("regMsg").textContent=en?"Enter a name, valid email/Saudi phone and password (4+).":"أدخل الاسم وبريداً أو جوالاً سعودياً صحيحاً وكلمة مرور من 4 أحرف فأكثر.";return;}const users=getUsers();if(users.some(x=>x.contact.toLowerCase()===contact.toLowerCase())){$("regMsg").textContent=en?"Account already exists. Log in.":"الحساب موجود، سجّل الدخول.";return;}users.push({name,contact,password});localStorage.setItem("uz_users",JSON.stringify(users));localStorage.setItem("uz_session",contact);renderAccount();};$("loginForm").onsubmit=e=>{e.preventDefault();const contact=$("loginContact").value.trim(),password=$("loginPassword").value;const u=getUsers().find(x=>x.contact.toLowerCase()===contact.toLowerCase()&&x.password===password);if(!u){$("loginMsg").textContent=en?"Incorrect contact or password.":"بيانات الدخول غير صحيحة.";return;}localStorage.setItem("uz_session",u.contact);renderAccount();};}function renderAccount(){renderAuth();
     const orders=state.orders.map(o=>`<p>${escapeHtml(o.date)} — ${money(o.total)}</p>`).join("");
     const favs=state.favorites.map(id=>productById(id)).filter(Boolean).map(p=>`<p>${escapeHtml(productName(p))} — ${money(p.price)}</p>`).join("");
     $("accountContent").innerHTML=`<h3>${t("orders")}</h3>${orders||`<p>${t("noOrders")}</p>`}<h3>${t("favorites")}</h3>${favs||`<p>${t("noFavorites")}</p>`}`;
   }
   function checkout(){
-    if(!state.cart.length){alert(t("checkoutEmpty"));return;}
+    if(!currentUser()){alert(state.lang==="en"?"Please register or log in first.":"سجّل أو سجّل الدخول أولاً لإتمام الطلب.");closeCart();setPage("account");return;}if(!state.cart.length){alert(t("checkoutEmpty"));return;}
     const lines=state.cart.map(item=>{const p=productById(item.id);return p?`• ${productName(p)} — ${money(p.price)} × ${item.qty}`:"";}).filter(Boolean);
     const total=state.cart.reduce((s,item)=>{const p=productById(item.id);return s+(p?Number(p.price)*item.qty:0)},0);
     const name=$("customerName").value.trim();
@@ -258,7 +258,7 @@
     renderProducts();renderCart();renderAccount();
   }
   $("langToggle").onclick=()=>{state.lang=state.lang==="ar"?"en":"ar";localStorage.setItem("uz_lang",state.lang);applyLanguage()};
-  $("headerCart").onclick=openCart;$("navCart").onclick=openCart;$("closeCart").onclick=closeCart;$("overlay").onclick=closeCart;$("checkout").onclick=checkout;
+  $("headerCart").onclick=openCart;$("navCart").onclick=openCart;$("closeCart").onclick=closeCart;$("closeDetail").onclick=closeDetail;$("overlay").onclick=()=>{closeCart();closeDetail();};$("checkout").onclick=checkout;
   document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.onclick=()=>setPage(b.dataset.page));
   document.querySelectorAll("a[data-page]").forEach(a=>a.onclick=()=>setPage(a.dataset.page));
   $("ordersLink").onclick=()=>renderAccount();$("favoritesLink").onclick=()=>renderAccount();
