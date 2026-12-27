@@ -245,7 +245,7 @@
     const lines=state.cart.map(item=>{const p=productById(item.id);return p?`• ${productName(p)} — ${money(p.price)}`:"";}).filter(Boolean);
     const total=state.cart.reduce((s,item)=>{const p=productById(item.id);return s+(p?Number(p.price)*item.qty:0)},0);
     const user=currentUser();const name=$("customerName").value.trim()||user.name;
-    const msg=[t("orderMsg"),...lines,"",`${t("grandTotal")}: ${money(total)}`,`${t("customer")}: ${name}`,user.contact].filter(Boolean).join("\n");
+    const msg=[(state.lang==="en"?"Hello, I would like to order:":"مرحباً، أود طلب المنتجات التالية:"),...lines,"",`${t("grandTotal")}: ${money(total)}`,`${state.lang==="en"?"Name":"الاسم"}: ${name}`,`${state.lang==="en"?"Contact":"التواصل"}: ${user.contact}`].filter(Boolean).join("\n");
     state.orders.unshift({date:new Date().toISOString(),total,items:state.cart});
     save();
     window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,"_blank","noopener");state.cart=[];save();renderCart();renderProducts();closeCart();
