@@ -161,9 +161,9 @@
 (() => {
   const PHONE = "966536670021";
   const products = Array.isArray(window.USERSZONE_PRODUCTS) ? window.USERSZONE_PRODUCTS : [];
-  const state = {
+  localStorage.removeItem("uz_cart"); const state = {
     lang: localStorage.getItem("uz_lang") || "ar",
-    cart: JSON.parse(localStorage.getItem("uz_cart") || "[]"),
+    cart: [],
     favorites: JSON.parse(localStorage.getItem("uz_favorites") || "[]"),
     orders: JSON.parse(localStorage.getItem("uz_orders") || "[]")
   };
@@ -175,7 +175,7 @@
   const t = key => translations[state.lang][key] || key;
   const money = n => `${Number(n).toLocaleString(state.lang === "ar" ? "ar-SA" : "en-US")} ${t("currency")}`;
   const save = () => {
-    localStorage.setItem("uz_cart", JSON.stringify(state.cart));
+    
     localStorage.setItem("uz_favorites", JSON.stringify(state.favorites));
     localStorage.setItem("uz_orders", JSON.stringify(state.orders));
   };
