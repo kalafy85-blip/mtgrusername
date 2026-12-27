@@ -82,14 +82,14 @@
   <section id="homePage">
     <div class="welcome">
       <div><h1 data-i18n="welcome">اختَر يوزرك القادم</h1><p data-i18n="subtitle">يوزرات وحسابات تيك توك — بخطوات سهلة وتسليم عبر واتساب.</p></div>
-      <span class="pill" data-i18n="delivery">✦ تسليم بعد تأكيد الدفع</span>
+      <span class="pill" data-i18n="delivery">✦ تسليم بعد تأكيد الطلب</span>
     </div>
     <div class="section-title"><h2 data-i18n="featured">تسوّق اليوزرات</h2><span id="productCount"></span></div>
     <div class="products-grid" id="productsGrid"></div>
     <div class="trust-row">
 
       <div class="trust"><b data-i18n="instant">تواصل مباشر</b><span data-i18n="instantSub">عبر واتساب</span></div>
-      <div class="trust"><b data-i18n="safePay">طرق دفع</b><span data-i18n="safePaySub">تحويل بنكي وSTC Pay</span></div>
+      <div class="trust"><b data-i18n="safePay">طلب سهل</b><span data-i18n="safePaySub">عبر واتساب</span></div>
       <div class="trust"><b data-i18n="support">خدمة العملاء</b><span data-i18n="supportSub">نساعدك في الطلب</span></div>
     </div>
   </section>
@@ -113,7 +113,7 @@
         <h3 data-i18n="aboutTitle">يوزر زون</h3>
         <p data-i18n="footerDesc">وجهتك لشراء اليوزرات والحسابات الرقمية. تواصل معنا لإتمام طلبك بسهولة.</p>
         <a class="social" href="https://www.tiktok.com/@userzone70" target="_blank" rel="noopener">♪ @userzone70</a>
-        <div class="payment-badges"><span data-i18n="bank">تحويل بنكي</span><span>STC Pay</span></div>
+        
       </div>
       <div><h3 data-i18n="quickLinks">روابط سريعة</h3><ul>
         <li><a href="#shop" data-page="shop" data-i18n="best">أفضل المنتجات</a></li>
@@ -147,15 +147,15 @@
   <div class="sheet-head"><h2 data-i18n="cartTitle">سلة التسوق</h2><button class="close-btn" id="closeCart" type="button">×</button></div>
   <div id="cartItems"></div>
   <div class="total-row"><span data-i18n="total">المجموع</span><span id="cartTotal">0 ر.س</span></div>
-  <div class="field"><label for="paymentMethod" data-i18n="paymentMethod">طريقة الدفع</label>
-    <select id="paymentMethod"><option value="تحويل بنكي" data-i18n="bank">تحويل بنكي</option><option value="STC Pay">STC Pay</option></select>
+  <div hidden>
+    
   </div>
   <div class="field"><label for="customerName" data-i18n="yourName">اسمك (اختياري)</label><input id="customerName" type="text" autocomplete="name" placeholder="—"></div>
-  <p class="muted-note" data-i18n="paymentNote">سيتم فتح واتساب برسالة طلب جاهزة. تفاصيل التحويل وتأكيد الدفع تتم عبر واتساب.</p>
+  <p class="muted-note" data-i18n="paymentNote">سيتم فتح واتساب برسالة طلب جاهزة لإتمام طلبك.</p>
   <button class="primary-btn" id="checkout" type="button" data-i18n="checkout">إتمام الطلب عبر واتساب</button>
 </aside>
 
-<script src="products.js?v=13"></script>
+<script src="products.js?v=14"></script>
 
 <script>
 (() => {
@@ -168,8 +168,8 @@
     orders: JSON.parse(localStorage.getItem("uz_orders") || "[]")
   };
   const translations = {
-    ar:{welcome:"اختَر يوزرك القادم",subtitle:"يوزرات وحسابات تيك توك — بخطوات سهلة وتسليم عبر واتساب.",delivery:"✦ التسليم بعد تأكيد الدفع",featured:"تسوّق اليوزرات",instant:"تواصل مباشر",instantSub:"عبر واتساب",safePay:"طرق دفع",safePaySub:"تحويل بنكي وSTC Pay",support:"خدمة العملاء",supportSub:"نساعدك في الطلب",allProducts:"كل المنتجات",shopDesc:"تظهر المنتجات المتاحة هنا عند إضافتها إلى ملف المنتجات.",account:"حسابي",accountDesc:"يمكنك الوصول إلى طلباتك والمفضلة من هذا القسم.",orders:"طلباتي",favorites:"المفضلة",aboutTitle:"يوزر زون",footerDesc:"وجهتك لشراء اليوزرات والحسابات الرقمية. تواصل معنا لإتمام طلبك بسهولة.",bank:"تحويل بنكي",quickLinks:"روابط سريعة",best:"أفضل المنتجات",contact:"نحن هنا",aboutUs:"من نحن",copyright:"© 2026 يوزر زون. جميع الحقوق محفوظة.",home:"الرئيسية",shop:"تسوّق",cart:"السلة",cartTitle:"سلة التسوق",total:"المجموع",paymentMethod:"طريقة الدفع",yourName:"اسمك (اختياري)",paymentNote:"سيتم فتح واتساب برسالة طلب جاهزة. تفاصيل التحويل وتأكيد الدفع تتم عبر واتساب.",checkout:"إتمام الطلب عبر واتساب",emptyTitle:"لا توجد منتجات حاليًا",emptyText:"سيتم عرض المنتجات هنا عند إضافتها إلى المتجر.",outOfStock:"نفد المخزون",add:"إضافة للسلة",added:"تمت الإضافة للسلة",emptyCart:"سلتك فارغة حاليًا.",remove:"حذف",qty:"الكمية",noOrders:"لا توجد طلبات محفوظة على هذا الجهاز حتى الآن.",noFavorites:"لم تضف منتجات للمفضلة بعد.",orderMsg:"مرحبًا، أود طلب المنتجات التالية:",customer:"الاسم",pay:"طريقة الدفع",grandTotal:"الإجمالي",currency:"ر.س",checkoutEmpty:"أضف منتجًا إلى السلة أولًا.",product:"منتج",items:"منتجات"},
-    en:{welcome:"Choose your next username",subtitle:"TikTok usernames and accounts — simple ordering through WhatsApp.",delivery:"✦ Delivery after payment confirmation",featured:"Shop usernames",instant:"Direct contact",instantSub:"Through WhatsApp",safePay:"Payment methods",safePaySub:"Bank transfer & STC Pay",support:"Customer support",supportSub:"We can help with your order",allProducts:"All products",shopDesc:"Available products will appear here once added to the products file.",account:"Account",accountDesc:"Access your orders and favorites from here.",orders:"My orders",favorites:"Favorites",aboutTitle:"UsersZone",footerDesc:"Your destination for digital usernames and accounts. Contact us to complete your order easily.",bank:"Bank transfer",quickLinks:"Quick links",best:"Best products",contact:"Contact us",aboutUs:"About us",copyright:"© 2026 UsersZone. All rights reserved.",home:"Home",shop:"Shop",cart:"Cart",cartTitle:"Shopping cart",total:"Total",paymentMethod:"Payment method",yourName:"Your name (optional)",paymentNote:"WhatsApp will open with your order details. Transfer details and payment confirmation are handled through WhatsApp.",checkout:"Checkout via WhatsApp",emptyTitle:"No products yet",emptyText:"Products will appear here once added to the store.",outOfStock:"Out of stock",add:"Add to cart",added:"Added to cart",emptyCart:"Your cart is currently empty.",remove:"Remove",qty:"Qty",noOrders:"No orders have been saved on this device yet.",noFavorites:"You have no favorite products yet.",orderMsg:"Hello, I would like to order:",customer:"Name",pay:"Payment method",grandTotal:"Total",currency:"SAR",checkoutEmpty:"Add a product to your cart first.",product:"product",items:"items"}
+    ar:{welcome:"اختَر يوزرك القادم",subtitle:"يوزرات وحسابات تيك توك — بخطوات سهلة وتسليم عبر واتساب.",delivery:"✦ التسليم بعد تأكيد الطلب",featured:"تسوّق اليوزرات",instant:"تواصل مباشر",instantSub:"عبر واتساب",safePay:"طلب سهل",safePaySub:"عبر واتساب",support:"خدمة العملاء",supportSub:"نساعدك في الطلب",allProducts:"كل المنتجات",shopDesc:"تظهر المنتجات المتاحة هنا عند إضافتها إلى ملف المنتجات.",account:"حسابي",accountDesc:"يمكنك الوصول إلى طلباتك والمفضلة من هذا القسم.",orders:"طلباتي",favorites:"المفضلة",aboutTitle:"يوزر زون",footerDesc:"وجهتك لشراء اليوزرات والحسابات الرقمية. تواصل معنا لإتمام طلبك بسهولة.",bank:"واتساب",quickLinks:"روابط سريعة",best:"أفضل المنتجات",contact:"نحن هنا",aboutUs:"من نحن",copyright:"© 2026 يوزر زون. جميع الحقوق محفوظة.",home:"الرئيسية",shop:"تسوّق",cart:"السلة",cartTitle:"سلة التسوق",total:"المجموع",paymentMethod:"إتمام الطلب",yourName:"اسمك (اختياري)",paymentNote:"سيتم فتح واتساب برسالة طلب جاهزة. لإتمام طلبك.",checkout:"إتمام الطلب عبر واتساب",emptyTitle:"لا توجد منتجات حاليًا",emptyText:"سيتم عرض المنتجات هنا عند إضافتها إلى المتجر.",outOfStock:"نفد المخزون",add:"إضافة للسلة",added:"تمت الإضافة للسلة",emptyCart:"سلتك فارغة حاليًا.",remove:"حذف",qty:"الكمية",noOrders:"لا توجد طلبات محفوظة على هذا الجهاز حتى الآن.",noFavorites:"لم تضف منتجات للمفضلة بعد.",orderMsg:"مرحبًا، أود طلب المنتجات التالية:",customer:"الاسم",pay:"إتمام الطلب",grandTotal:"الإجمالي",currency:"ر.س",checkoutEmpty:"أضف منتجًا إلى السلة أولًا.",product:"منتج",items:"منتجات"},
+    en:{welcome:"Choose your next username",subtitle:"TikTok usernames and accounts — simple ordering through WhatsApp.",delivery:"✦ Delivery after order confirmation",featured:"Shop usernames",instant:"Direct contact",instantSub:"Through WhatsApp",safePay:"Easy ordering",safePaySub:"WhatsApp ordering",support:"Customer support",supportSub:"We can help with your order",allProducts:"All products",shopDesc:"Available products will appear here once added to the products file.",account:"Account",accountDesc:"Access your orders and favorites from here.",orders:"My orders",favorites:"Favorites",aboutTitle:"UsersZone",footerDesc:"Your destination for digital usernames and accounts. Contact us to complete your order easily.",bank:"WhatsApp",quickLinks:"Quick links",best:"Best products",contact:"Contact us",aboutUs:"About us",copyright:"© 2026 UsersZone. All rights reserved.",home:"Home",shop:"Shop",cart:"Cart",cartTitle:"Shopping cart",total:"Total",paymentMethod:"Checkout",yourName:"Your name (optional)",paymentNote:"WhatsApp will open with your order details. Complete your order through WhatsApp.",checkout:"Checkout via WhatsApp",emptyTitle:"No products yet",emptyText:"Products will appear here once added to the store.",outOfStock:"Out of stock",add:"Add to cart",added:"Added to cart",emptyCart:"Your cart is currently empty.",remove:"Remove",qty:"Qty",noOrders:"No orders have been saved on this device yet.",noFavorites:"You have no favorite products yet.",orderMsg:"Hello, I would like to order:",customer:"Name",pay:"Checkout",grandTotal:"Total",currency:"SAR",checkoutEmpty:"Add a product to your cart first.",product:"product",items:"items"}
   };
   const $ = id => document.getElementById(id);
   const t = key => translations[state.lang][key] || key;
@@ -188,7 +188,7 @@
     return `<article class="product-card">
       ${!available ? `<span class="stock">${t("outOfStock")}</span>` : ""}
       <img class="product-image" src="${escapeHtml(img)}" alt="${escapeHtml(productName(p))}" loading="lazy" onerror="this.style.opacity='.15'">
-      <h3>${escapeHtml(productName(p))}</h3>
+      <h3 dir="ltr" style="direction:ltr;unicode-bidi:isolate">${escapeHtml(productName(p))}</h3>
       <div class="product-bottom"><span class="price">${money(p.price)}</span>
       <button class="add-btn" type="button" data-add="${escapeHtml(p.id)}" aria-label="${t("add")}" ${!available ? "disabled" : ""}>${inCart ? "✓" : "+"}</button></div>
     </article>`;
@@ -244,8 +244,8 @@
     if(!state.cart.length){alert(t("checkoutEmpty"));return;}
     const lines=state.cart.map(item=>{const p=productById(item.id);return p?`• ${productName(p)} — ${money(p.price)} × ${item.qty}`:"";}).filter(Boolean);
     const total=state.cart.reduce((s,item)=>{const p=productById(item.id);return s+(p?Number(p.price)*item.qty:0)},0);
-    const name=$("customerName").value.trim(), method=$("paymentMethod").value;
-    const msg=[t("orderMsg"),...lines,"",`${t("grandTotal")}: ${money(total)}`,`${t("pay")}: ${method}`,name?`${t("customer")}: ${name}`:""].filter(Boolean).join("\n");
+    const name=$("customerName").value.trim();
+    const msg=[t("orderMsg"),...lines,"",`${t("grandTotal")}: ${money(total)}`,name?`${t("customer")}: ${name}`:""].filter(Boolean).join("\n");
     state.orders.unshift({date:new Date().toLocaleString(),total,items:state.cart});
     save();
     window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
