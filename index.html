@@ -213,11 +213,12 @@
     const lines = state.cart.map(item => {
       const p = productById(item.id); if(!p) return "";
       return `<div class="cart-line"><img src="${escapeHtml(p.image || "")}" alt="">
-     class="qty"><button data-dec="${escapeHtml(p.id)}">−</button><span>${item.qty}</span><button data-inc="${escapeHtml(p.id)}">+</button></div
+     <div class="qty"><button data-dec="${escapeHtml(p.id)}">−</button><span>${item.qty}</span><button data-inc="${escapeHtml(p.id)}">+</button></div>
         <button class="remove" data-remove="${escapeHtml(p.id)}" aria-label="${t("remove")}">×</button></div>`;
     }).join("");
     $("cartItems").innerHTML = lines || `<p class="muted-note">${t("emptyCart")}</p>`;
     
+    const total = state.cart.reduce((s,item)=>{const p=productById(item.id); return s + (p ? Number(p.price)*item.qty : 0);},0);  
     $("cartTotal").textContent = money(total);
     $("cartItems").querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>changeQty(b.dataset.inc,1));
     $("cartItems").querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>changeQty(b.dataset.dec,-1));
