@@ -27,7 +27,7 @@
     .products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
     .product-card{background:linear-gradient(155deg,#211a2e,#17121f);border:1px solid var(--line);border-radius:var(--radius);padding:10px;min-width:0;position:relative;overflow:hidden;transition:.2s}
     .product-card:hover{border-color:#8d43e788;transform:translateY(-2px)}
-    .product-image{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:13px;background:#2a2235;display:block}
+    .product-image{width:100%;aspect-ratio:1/1;object-fit: contain;border-radius:13px;background:#2a2235;display:block}
     .product-card h3{font-size:14px;margin:11px 2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 2px}
     .price{font-size:14px;font-weight:700}.price small{font-size:10px;color:var(--muted);font-weight:500}
@@ -205,19 +205,21 @@
   function addToCart(id){
     const p = productById(id); if(!p || p.available === false) return;
     const item = state.cart.find(x => String(x.id) === String(id));
-    if(item) item.qty++; else state.cart.push({id:p.id,qty:1});
+    if(!item) state.cart.push({id:p.id,qty:1});
+
     save(); renderCart(); renderProducts();
   }
   function renderCart(){
     const lines = state.cart.map(item => {
       const p = productById(item.id); if(!p) return "";
       return `<div class="cart-line"><img src="${escapeHtml(p.image || "")}" alt="">
-        <div class="cart-info"><b>${escapeHtml(productName(p))}</b><small>${money(p.price)} × ${item.qty}</small></div>
+    <div class="qty"><button data-dec="${escapeHtml(p.id)}">−</button></div>
+
         <div class="qty"><button data-dec="${escapeHtml(p.id)}">−</button><span>${item.qty}</span><button data-inc="${escapeHtml(p.id)}">+</button></div>
         <button class="remove" data-remove="${escapeHtml(p.id)}" aria-label="${t("remove")}">×</button></div>`;
     }).join("");
     $("cartItems").innerHTML = lines || `<p class="muted-note">${t("emptyCart")}</p>`;
-    const total = state.cart.reduce((sum,item) => {const p=productById(item.id);return sum+(p?Number(p.price)*item.qty:0)},0);
+    
     $("cartTotal").textContent = money(total);
     $("cartItems").querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>changeQty(b.dataset.inc,1));
     $("cartItems").querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>changeQty(b.dataset.dec,-1));
