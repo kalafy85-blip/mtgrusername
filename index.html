@@ -213,9 +213,7 @@
     const lines = state.cart.map(item => {
       const p = productById(item.id); if(!p) return "";
       return `<div class="cart-line"><img src="${escapeHtml(p.image || "")}" alt="">
-    <div class="qty"><button data-dec="${escapeHtml(p.id)}">−</button></div>
-
-        <div class="qty"><button data-dec="${escapeHtml(p.id)}">−</button><span>${item.qty}</span><button data-inc="${escapeHtml(p.id)}">+</button></div>
+     class="qty"><button data-dec="${escapeHtml(p.id)}">−</button><span>${item.qty}</span><button data-inc="${escapeHtml(p.id)}">+</button></div
         <button class="remove" data-remove="${escapeHtml(p.id)}" aria-label="${t("remove")}">×</button></div>`;
     }).join("");
     $("cartItems").innerHTML = lines || `<p class="muted-note">${t("emptyCart")}</p>`;
