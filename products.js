@@ -9,8 +9,9 @@ window.USERSZONE_PRODUCTS = [
     name: " _9_.xq يوزر",
     nameEn:"Demo Triple Username",
     price: 6 ,
-    image: "image:"Screenshot_20261227_002650.jpg",
-",
+    image: "Screenshot_20261227_002650.jpg",
+
+
     available: true
   },
   {
