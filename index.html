@@ -187,7 +187,7 @@
     const img = p.image || "";
     return `<article class="product-card" data-product="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="${escapeHtml(productName(p))}">
       ${!available ? `<span class="stock">${t("outOfStock")}</span>` : ""}
-      <button class="fav-btn ${state.favorites.map(String).includes(String(p.id))?"active":""}" type="button" data-fav="${escapeHtml(p.id)}" aria-label="${t("favorites")}" aria-pressed="${state.favorites.map(String).includes(String(p.id))}">${state.favorites.map(String).includes(String(p.id))?"♥":"♡"}</button><img class="product-image" src="${escapeHtml(img)}" alt="${escapeHtml(productName(p))}" loading="lazy" onerror="this.style.opacity='.15'">
+      <button class="fav-btn ${state.favorites.map(String).includes(String(p.id))?"active":""}" type="button" data-fav="${escapeHtml(p.id)}" aria-label="${t("favorites")}" aria-pressed="${state.favorites.map(String).includes(String(p.id))}">${state.favorites.map(String).includes(String(p.id))?"♥":"♡"}</button>${p.category==="ps5"?`<div class="ps-flag-img"><img src="ps-logo.jpg" alt="${escapeHtml(productName(p))}"><div class="ua-flag">🇺🇦</div></div>`:`<img class="product-image" src="${escapeHtml(img)}" alt="${escapeHtml(productName(p))}" loading="lazy" onerror="this.style.opacity='.15'">`}
       <h3 dir="ltr" style="direction:ltr;unicode-bidi:isolate">${escapeHtml(productName(p))}</h3>
       <div class="product-bottom"><span class="price">${money(p.price)}</span>
       <button class="add-btn" type="button" data-add="${escapeHtml(p.id)}" aria-label="${t("add")}" ${!available ? "disabled" : ""}>${inCart ? "✓" : "+"}</button></div>
