@@ -13,7 +13,7 @@ window.USERSZONE_PRODUCTS = [
     id: "j_l6q",
     name: "@j_l6q",
     nameEn: "@j_l6q",
-    price: 13,
+    price: 3,
     image: "j_l6q.jpg",
     available: true,
     desc: "يوزر شبه رباعي نادر وسهل الحفظ، بحروف ورقم يعطيانه شكلاً مميزاً. متاح الآن، والتسليم فوري عبر واتساب بعد تأكيد الطلب.",
